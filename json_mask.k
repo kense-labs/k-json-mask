@@ -1,7 +1,7 @@
 namespace json_mask;
 
 import std;
-import .internal.core;
+import .internal.json_mask_core;
 
 struct MaskOutput {
     json:         u8[..255] = "",
@@ -24,15 +24,15 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
     var masked: i64 = 0;
     var total:  i64 = 0;
     var p:      i64 = 0;
-    core::skip_ws(src, p);
+    json_mask_core::skip_ws(src, p);
     if p >= src.len || src[p] != 123 {
         return 1;
     }
     p += 1;
-    core::skip_ws(src, p);
+    json_mask_core::skip_ws(src, p);
     if p < src.len && src[p] == 125 {
         p += 1;
-        core::skip_ws(src, p);
+        json_mask_core::skip_ws(src, p);
         if p != src.len {
             return 1;
         }
@@ -41,18 +41,18 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
     }
     var closed = false;
     while p < src.len {
-        core::skip_ws(src, p);
-        let ks, ke, ok_k = core::read_str(src, p);
+        json_mask_core::skip_ws(src, p);
+        let ks, ke, ok_k = json_mask_core::read_str(src, p);
         if !ok_k {
             return 1;
         }
         let key = src[ks..ke];
-        core::skip_ws(src, p);
+        json_mask_core::skip_ws(src, p);
         if p >= src.len || src[p] != 58 {
             return 1;
         }
         p += 1;
-        let vs, ve, ok_v = core::read_val_span(src, p);
+        let vs, ve, ok_v = json_mask_core::read_val_span(src, p);
         if !ok_v {
             return 1;
         }
@@ -62,7 +62,7 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
         buf.push(34);
         buf.append(key);
         buf.append("\":");
-        let sensitive = core::is_sensitive_key(key);
+        let sensitive = json_mask_core::is_sensitive_key(key);
         if sensitive {
             buf.append("\"***\"");
             masked += 1;
@@ -70,7 +70,7 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
             buf.append(src[vs..ve]);
         }
         total += 1;
-        core::skip_ws(src, p);
+        json_mask_core::skip_ws(src, p);
         if p < src.len && src[p] == 44 {
             p += 1;
         } else if p < src.len && src[p] == 125 {
@@ -81,7 +81,7 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
             return 1;
         }
     }
-    core::skip_ws(src, p);
+    json_mask_core::skip_ws(src, p);
     if !closed || p != src.len {
         return 1;
     }

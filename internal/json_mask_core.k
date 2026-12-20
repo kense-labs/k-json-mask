@@ -1,4 +1,4 @@
-namespace core;
+namespace json_mask_core;
 
 import std;
 
