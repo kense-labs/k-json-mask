@@ -1,0 +1,8 @@
+{
+  "scope": "JSON 敏感字段遮蔽，将命中敏感键（password/token/secret）的字符串或标量值替换为 \"***\"，保持其余字段和合法 JSON 结构完整。",
+  "domain": "覆盖敏感键/普通键组合、是否含尾随非法字符与空对象共 32 组样本。",
+  "mutant": [
+    "if sensitive {",
+    "if sensitive && false {"
+  ]
+}
