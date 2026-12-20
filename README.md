@@ -1,6 +1,6 @@
 # k-json-mask
 
-K0235 · 字段遮蔽 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0235 · 字段遮蔽 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 JSON 敏感字段遮蔽，将命中敏感键（password/token/secret）的字符串或标量值替换为 "***"，保持其余字段和合法 JSON 结构完整。
 
@@ -11,7 +11,7 @@ JSON 敏感字段遮蔽，将命中敏感键（password/token/secret）的字符
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import json_mask;`：
 
 ```sh
-k add kense-labs/k-json-mask --version "^0.1.0"
+k add kense-labs/k-json-mask --version "^0.1.1"
 k lock
 k audit
 ```
