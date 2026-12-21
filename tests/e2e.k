@@ -25,5 +25,11 @@ fn main() {
     assert(json_mask::obscure_fields("{\"k\":\"0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345\"}", r2) == 2);
     assert(json_mask::mask_diagnostic(0) == "ok");
     assert(json_mask::mask_diagnostic(2) == "output_too_large");
+    assert(json_mask::is_sensitive_key("password") && json_mask::is_sensitive_key("api_key") && !json_mask::is_sensitive_key("user"));
+    assert(json_mask::has_masked(res) && !json_mask::has_masked(r2));
+    var r3 = json_mask::MaskOutput { .. };
+    let custom = ["email", "ssn"];
+    assert(json_mask::obscure_fields_with("{\"user\":\"a\",\"email\":\"a@b\",\"ssn\":\"123\"}", custom[..], "REDACTED", r3) == 0);
+    assert(r3.masked_count == 2 && r3.json[..] == "{\"user\":\"a\",\"email\":\"REDACTED\",\"ssn\":\"REDACTED\"}");
     print("E2E OK");
 }

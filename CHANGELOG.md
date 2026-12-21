@@ -2,6 +2,14 @@
 
 All notable changes to `k-json-mask` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `obscure_fields_with`, `is_sensitive_key`, and `has_masked` for custom key masking and redaction inspection.
+
+### Changed
+- Replaced heap-allocated output buffer in `obscure_fields` with a 256-byte stack buffer.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

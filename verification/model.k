@@ -36,7 +36,7 @@ fn main() {
                     let actual = rc == 0;
                     let no_leak = find(out.json[..], "p1") < 0 && find(out.json[..], "t1") < 0;
                     let post = if expected {
-                        out.masked_count == exp_mask && no_leak
+                        out.masked_count == exp_mask && no_leak && json_mask::has_masked(out) == (exp_mask > 0)
                     } else {
                         rc != 0 && out.total_fields == 0
                     };

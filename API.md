@@ -3,8 +3,11 @@
 建议导入名为 `json_mask`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-obscure_fields(input, options) -> Result
-mask_diagnostic(error) -> Diagnostic
+obscure_fields(src, out) -> i64
+obscure_fields_with(src, custom_keys, replacement, out) -> i64
+is_sensitive_key(k) -> bool
+has_masked(out) -> bool
+mask_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
