@@ -9,7 +9,7 @@ struct MaskOutput {
     total_fields: i64       = 0,
 }
 
-fn mask_diagnostic(rc: i64) -> const u8[:] {
+inline fn mask_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -19,18 +19,18 @@ fn mask_diagnostic(rc: i64) -> const u8[:] {
     return "output_too_large";
 }
 
-fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
+inline fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
     var buf = str("{");
     var masked: i64 = 0;
     var total:  i64 = 0;
     var p:      i64 = 0;
     json_mask_core::skip_ws(src, p);
-    if p >= src.len || src[p] != 123 {
+    if p >= src.len || json_mask_core::_k_at(src[..], p) != 123 {
         return 1;
     }
     p += 1;
     json_mask_core::skip_ws(src, p);
-    if p < src.len && src[p] == 125 {
+    if p < src.len && json_mask_core::_k_at(src[..], p) == 125 {
         p += 1;
         json_mask_core::skip_ws(src, p);
         if p != src.len {
@@ -46,9 +46,9 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
         if !ok_k {
             return 1;
         }
-        let key = src[ks..ke];
+        let key = json_mask_core::_k_sub(src[..], ks, ke);
         json_mask_core::skip_ws(src, p);
-        if p >= src.len || src[p] != 58 {
+        if p >= src.len || json_mask_core::_k_at(src[..], p) != 58 {
             return 1;
         }
         p += 1;
@@ -67,13 +67,13 @@ fn obscure_fields(src: const u8[:], out: MaskOutput&) -> i64 {
             buf.append("\"***\"");
             masked += 1;
         } else {
-            buf.append(src[vs..ve]);
+            buf.append(json_mask_core::_k_sub(src[..], vs, ve));
         }
         total += 1;
         json_mask_core::skip_ws(src, p);
-        if p < src.len && src[p] == 44 {
+        if p < src.len && json_mask_core::_k_at(src[..], p) == 44 {
             p += 1;
-        } else if p < src.len && src[p] == 125 {
+        } else if p < src.len && json_mask_core::_k_at(src[..], p) == 125 {
             p += 1;
             closed = true;
             break;
